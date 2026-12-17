@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block content %}<div class="pagehead"><h1>Profile</h1><a class="button secondary" href="/auth/change-password/">Change password</a></div><section class="panel"><h2>{{ user.display_name }}</h2><p>{{ user.email }}</p><p><span class="badge">{{ user.role.value }}</span></p></section>{% endblock %}
+

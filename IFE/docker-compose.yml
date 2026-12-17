@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ife
+      POSTGRES_USER: ife
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ife-development-only}
+    volumes: [ife_pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ife"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  app:
+    build: .
+    ports: ["8001:8001"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://ife:${POSTGRES_PASSWORD:-ife-development-only}@db:5432/ife
+      SECRET_KEY: ${SECRET_KEY:-development-secret-change-before-production}
+    volumes: [./data:/app/data, ./reports:/app/reports]
+    depends_on:
+      db: {condition: service_healthy}
+    command: sh -c "alembic upgrade head && uvicorn src.main:app --host 0.0.0.0 --port 8001"
+  worker:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://ife:${POSTGRES_PASSWORD:-ife-development-only}@db:5432/ife
+      SECRET_KEY: ${SECRET_KEY:-development-secret-change-before-production}
+      ANALYSIS_QUEUE_MODE: database_worker
+    volumes: [./data:/app/data, ./reports:/app/reports]
+    depends_on:
+      db: {condition: service_healthy}
+    command: python -m workers.consumers.analysis_worker
+volumes:
+  ife_pgdata:
+
