@@ -1,6 +1,8 @@
-l=[1,2,3,4,5,6,7,8]
-# print(sorted(l)[-2])
-# print(l.index(8))
-# print(l.pop(4))
-# print(l.remove(4))
-print(l)
+def second_largest(values):
+    if len(values) < 2:
+        raise ValueError("At least two values are required")
+    return sorted(values)[-2]
+
+
+values = [1, 2, 3, 4, 5, 6, 7, 8]
+print(second_largest(values))

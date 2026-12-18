@@ -1,1 +1,2 @@
-var="apple"
+value = "apple"
+print(len(value))

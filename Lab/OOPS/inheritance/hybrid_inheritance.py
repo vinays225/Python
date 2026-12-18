@@ -1,10 +1,19 @@
 class Parent:
-    def __init__(self):
-        print("Parent constructor")
+    def display(self):
+        print("Common method")
 
-class Child(Parent):
-    def __init__(self):
-        super().__init__()
-        print("Child constructor")
+class Child1(Parent):
+    def child1_method(self):
+        print("Child 1 method")
 
-c = Child()
+class Child2(Parent):
+    def child2_method(self):
+        print("Child 2 method")
+
+class Grandchild(Child1, Child2):
+    pass
+
+grandchild = Grandchild()
+grandchild.display()
+grandchild.child1_method()
+grandchild.child2_method()
